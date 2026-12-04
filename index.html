@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Cobra · Ortopedia no Lago Sul, Brasília</title>
+<meta name="description" content="Há 30 anos no Lago Sul, a Clínica Cobra reúne 15 ortopedistas em seis subespecialidades: ombro e cotovelo, coluna, quadril, mão, joelho, pé e tornozelo.">
+<meta name="theme-color" content="#EDEFEE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Saira+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23262A2E'/%3E%3Cpath d='M20 12v26c0 6-3 10-9 12M30 12v30M40 12v30M28 52c0-9 5-14 12-14s12 5 12 14' fill='none' stroke='%23EDEFEE' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="notice" id="notice" role="status">
+  <p><strong>Recesso de fim de ano:</strong> a clínica fecha de 21/12/26 a 04/01/27 e retorna em 05/01/27. A marcação de consultas segue funcionando, das 8h às 18h.</p>
+  <button class="notice__close" type="button" aria-label="Fechar aviso">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+  </button>
+</div>
+
+<header class="header" id="topo">
+  <a class="brand" href="#topo" aria-label="Clínica Cobra, página inicial">
+    <svg class="brand__mark" viewBox="0 0 64 52" aria-hidden="true">
+      <path d="M14 3v26c0 7-4 12-11 14"/><path d="M26 3v30"/><path d="M37 3v30"/><path d="M24 49c0-10 6-16 15-16s15 6 15 16"/>
+    </svg>
+    <span class="brand__text"><b>COBRA</b><small>Clínica de Ortopedia de Brasília</small></span>
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#onde-doi">Onde dói</a>
+    <a href="#tratamentos">Tratamentos</a>
+    <a href="#especialistas">Especialistas</a>
+    <a href="#convenios">Convênios</a>
+    <a href="#visite">Como chegar</a>
+  </nav>
+  <button class="btn btn--dark header__cta" type="button" data-open-form>
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
+    Agendar consulta
+  </button>
+  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ HERO / MAPA DO CORPO ============ -->
+<section class="hero" id="onde-doi" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <p class="hero__kicker">Ortopedia e traumatologia · Lago Sul, Brasília</p>
+    <h1 id="hero-title">Cada articulação tem o seu especialista.</h1>
+    <p class="hero__lead">Há três décadas ao lado do Hospital Brasília, a Clínica Cobra reúne 15 ortopedistas em seis subespecialidades. Escolha a região do incômodo e veja quem cuida dela.</p>
+
+    <div class="regions" role="tablist" aria-label="Regiões do corpo">
+      <button role="tab" data-region="ombro">Ombro e cotovelo</button>
+      <button role="tab" data-region="coluna">Coluna</button>
+      <button role="tab" data-region="quadril">Quadril</button>
+      <button role="tab" data-region="mao">Mão e punho</button>
+      <button role="tab" data-region="joelho">Joelho</button>
+      <button role="tab" data-region="pe">Pé e tornozelo</button>
+    </div>
+
+    <article class="panel" id="region-panel" role="tabpanel" aria-live="polite">
+      <h2 class="panel__title" data-p="title">Joelho</h2>
+      <p class="panel__q" data-p="q"></p>
+      <ul class="panel__list" data-p="list"></ul>
+      <div class="panel__docs">
+        <span class="panel__docs-label" data-p="count"></span>
+        <div class="faces" data-p="faces"></div>
+      </div>
+      <div class="panel__actions">
+        <button class="btn btn--teal" type="button" data-open-form data-p="cta">Agendar com um especialista</button>
+        <a class="link" href="#especialistas" data-p="link">Ver a equipe</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="stage" aria-hidden="false">
+    <svg class="figure" id="figure" viewBox="0 0 440 580" role="img" aria-label="Figura articulada que muda de postura conforme a região escolhida">
+      <defs>
+        <radialGradient id="glow">
+          <stop offset="0" stop-color="#E26A55" stop-opacity=".55"/>
+          <stop offset=".55" stop-color="#E26A55" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#E26A55" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="fig-grid" aria-hidden="true">
+        <circle cx="220" cy="300" r="250"/><circle cx="220" cy="300" r="190"/><circle cx="220" cy="300" r="130"/>
+        <line x1="220" y1="30" x2="220" y2="560"/><line x1="0" y1="540" x2="440" y2="540"/>
+      </g>
+      <ellipse class="fig-shadow" id="fig-shadow" cx="220" cy="541" rx="70" ry="7"/>
+      <g id="fig-flesh-far" class="flesh flesh--far"></g>
+      <g id="fig-flesh" class="flesh"></g>
+      <g id="fig-far"></g>
+      <g id="fig-body"></g>
+      <g id="fig-near"></g>
+      <g id="fig-measure"></g>
+      <g id="fig-hot"></g>
+    </svg>
+    <p class="stage__hint"><span class="pulse-dot"></span>Toque nos pontos para mudar a postura</p>
+  </div>
+</section>
+
+<!-- ============ PERGUNTAS ============ -->
+<section class="questions" aria-labelledby="q-title">
+  <div class="wrap questions__head">
+    <h2 id="q-title">Perguntas que chegam ao consultório toda semana.</h2>
+    <p>Sinais comuns do dia a dia, e quando eles merecem uma avaliação. Arraste para o lado.</p>
+    <div class="arrows">
+      <button type="button" class="arrow" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow" data-dir="1" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Perguntas frequentes sobre sintomas">
+    <article class="qcard">
+      <img src="https://images.unsplash.com/photo-1762331658154-8aa265ca21e5?w=900&q=78&auto=format&fit=crop" alt="Mulher sentada com as mãos sobre o joelho" loading="lazy">
+      <div class="qcard__body">
+        <span class="tag">Joelho</span>
+        <h3>Seu joelho faz barulho quando você agacha?</h3>
+        <p>Estalos isolados e sem dor costumam ser benignos. Quando vêm junto com dor, inchaço ou sensação de falseio, vale uma avaliação.</p>
+        <button class="qcard__cta" type="button" data-open-form data-region="joelho">Falar sobre o joelho</button>
+      </div>
+    </article>
+    <article class="qcard">
+      <img src="https://images.unsplash.com/photo-1769029262388-3ebd4e4e37d0?w=900&q=78&auto=format&fit=crop" alt="Pessoa segurando a mão dolorida" loading="lazy">
+      <div class="qcard__body">
+        <span class="tag">Mão e punho</span>
+        <h3>Acordar com as mãos formigando é normal?</h3>
+        <p>Quando o formigamento se repete, principalmente à noite, pode indicar compressão de um nervo no punho, como na síndrome do túnel do carpo.</p>
+        <button class="qcard__cta" type="button" data-open-form data-region="mao">Falar sobre a mão</button>
+      </div>
+    </article>
+    <article class="qcard">
+      <img src="https://images.unsplash.com/photo-1769029271190-36b22f5e6771?w=900&q=78&auto=format&fit=crop" alt="Mulher com a mão na lombar" loading="lazy">
+      <div class="qcard__body">
+        <span class="tag">Coluna</span>
+        <h3>A dor nas costas desce para a perna?</h3>
+        <p>Dor que irradia para a perna, com formigamento ou perda de força, pode estar ligada à compressão de uma raiz nervosa.</p>
+        <button class="qcard__cta" type="button" data-open-form data-region="coluna">Falar sobre a coluna</button>
+      </div>
+    </article>
+    <article class="qcard">
+      <img src="https://images.unsplash.com/photo-1766970096320-c62c49517226?w=900&q=78&auto=format&fit=crop" alt="Corredor em movimento na rua" loading="lazy">
+      <div class="qcard__body">
+        <span class="tag">Pé e tornozelo</span>
+        <h3>A dor no pé aumentou junto com o treino?</h3>
+        <p>Dor que piora com o impacto e alivia no repouso pode ser uma fratura por estresse: quando o osso não acompanha o ritmo do treino.</p>
+        <button class="qcard__cta" type="button" data-open-form data-region="pe">Falar sobre o pé</button>
+      </div>
+    </article>
+    <article class="qcard">
+      <img src="https://images.unsplash.com/photo-1701826510629-051bb954fb8f?w=900&q=78&auto=format&fit=crop" alt="Mulher de costas com a mão no ombro" loading="lazy">
+      <div class="qcard__body">
+        <span class="tag">Ombro e cotovelo</span>
+        <h3>Dói levantar o braço acima da cabeça?</h3>
+        <p>Dor para pentear o cabelo ou pegar algo no alto é uma queixa frequente nas lesões do manguito rotador e nas bursites do ombro.</p>
+        <button class="qcard__cta" type="button" data-open-form data-region="ombro">Falar sobre o ombro</button>
+      </div>
+    </article>
+    <article class="qcard">
+      <img src="https://images.unsplash.com/photo-1768839722722-b1b2cb93c71d?w=900&q=78&auto=format&fit=crop" alt="Pessoa segurando o cotovelo" loading="lazy">
+      <div class="qcard__body">
+        <span class="tag">Ombro e cotovelo</span>
+        <h3>O cotovelo dói ao segurar uma xícara?</h3>
+        <p>Dor na parte externa do cotovelo ao segurar objetos é típica da epicondilite, o “cotovelo de tenista”, que aparece mesmo em quem nunca jogou.</p>
+        <button class="qcard__cta" type="button" data-open-form data-region="ombro">Falar sobre o cotovelo</button>
+      </div>
+    </article>
+    <article class="qcard">
+      <img src="https://images.unsplash.com/photo-1618914241652-ff0a094b5a86?w=900&q=78&auto=format&fit=crop" alt="Mulher sentada na cama com a mão no quadril" loading="lazy">
+      <div class="qcard__body">
+        <span class="tag">Quadril</span>
+        <h3>Sente dor na virilha ao calçar o sapato?</h3>
+        <p>Dor na virilha ou na lateral do quadril em gestos simples pode ser sinal de desgaste da articulação ou de impacto femoroacetabular.</p>
+        <button class="qcard__cta" type="button" data-open-form data-region="quadril">Falar sobre o quadril</button>
+      </div>
+    </article>
+  </div>
+  <p class="wrap disclaimer">Conteúdo informativo. Não substitui a avaliação de um médico.</p>
+</section>
+
+<!-- ============ TRATAMENTOS / GONIÔMETRO ============ -->
+<section class="treat" id="tratamentos" aria-labelledby="t-title">
+  <div class="wrap treat__grid">
+    <div class="treat__intro">
+      <h2 id="t-title">Do tratamento mais simples ao cirúrgico, no tempo certo.</h2>
+      <p>A maior parte dos casos ortopédicos começa e termina sem cirurgia. Gire o goniômetro, o instrumento que o ortopedista usa para medir o movimento, e veja as etapas de cuidado que a clínica oferece.</p>
+
+      <div class="gonio" id="gonio">
+        <svg viewBox="0 0 360 200" class="gonio__svg" aria-hidden="true">
+          <path class="gonio__arc" d="M20 180 A160 160 0 0 1 340 180"/>
+          <path class="gonio__fill" id="gonio-fill" d="M20 180 A160 160 0 0 1 20 180"/>
+          <g id="gonio-ticks"></g>
+          <g id="gonio-arm" class="gonio__arm">
+            <line x1="180" y1="180" x2="20" y2="180"/>
+            <circle cx="40" cy="180" r="9"/>
+          </g>
+          <line class="gonio__base" x1="180" y1="180" x2="340" y2="180"/>
+          <circle class="gonio__pivot" cx="180" cy="180" r="11"/>
+          <text id="gonio-deg" class="gonio__deg" x="180" y="150" text-anchor="middle">0°</text>
+        </svg>
+        <div class="gonio__stops" role="tablist" aria-label="Etapas de tratamento">
+          <button role="tab" data-step="0">Consulta</button>
+          <button role="tab" data-step="1">Ondas de choque</button>
+          <button role="tab" data-step="2">Infiltração guiada</button>
+          <button role="tab" data-step="3">Cirurgia</button>
+        </div>
+        <div class="gonio__scale"><span>não invasivo</span><span>cirúrgico</span></div>
+      </div>
+    </div>
+
+    <div class="treat__show" id="treat-show" aria-live="polite">
+      <figure class="treat__img"><img id="treat-img" src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1100&q=80&auto=format&fit=crop" alt=""></figure>
+      <div class="treat__copy">
+        <span class="treat__step" id="treat-step">Etapa 1 de 4</span>
+        <h3 id="treat-title">Consulta em ortopedia geral e subespecialidades</h3>
+        <p id="treat-text"></p>
+        <p class="treat__for" id="treat-for"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESPECIALISTAS ============ -->
+<section class="team" id="especialistas" aria-labelledby="e-title">
+  <div class="wrap">
+    <div class="team__head">
+      <h2 id="e-title">Quinze ortopedistas. Cada um dedicado a uma parte do corpo.</h2>
+      <p>Todos com registro de especialista (RQE) e formação em subespecialidade. Filtre pela região e conheça quem vai acompanhar o seu caso.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar especialistas">
+      <button class="is-on" data-f="all">Todos <i>15</i></button>
+      <button data-f="ombro">Ombro e cotovelo</button>
+      <button data-f="coluna">Coluna</button>
+      <button data-f="quadril">Quadril</button>
+      <button data-f="mao">Mão</button>
+      <button data-f="joelho">Joelho</button>
+      <button data-f="pe">Pé e tornozelo</button>
+      <button data-f="geral">Ortopedia geral</button>
+    </div>
+    <ol class="roster" id="roster"></ol>
+    <p class="team__rt">Responsável técnico: Dr. Domingos Savio de Sousa Neri · CRM-DF 4661</p>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- ============ HISTÓRIA ============ -->
+<section class="story" aria-labelledby="h-title">
+  <div class="wrap story__grid">
+    <figure class="story__photo">
+      <img src="assets/img/recepcao.webp" alt="Recepção da Clínica Cobra, com poltronas de madeira e quadro verde" loading="lazy">
+    </figure>
+    <div class="story__text">
+      <h2 id="h-title">Uma equipe que cresceu junto com o hospital.</h2>
+      <ol class="timeline">
+        <li>
+          <span class="timeline__when">1983</span>
+          <p>Forma-se no Hospital das Forças Armadas a turma de residentes que, anos depois, assumiria a ortopedia do novo hospital do Lago Sul.</p>
+        </li>
+        <li>
+          <span class="timeline__when">A fundação</span>
+          <p>Com a construção do hospital Golden Garden, hoje Hospital Brasília, o Prof. Dr. Odílio Luiz da Silva, da UnB, e o Dr. Mário Márcio Moura de Oliveira organizam a equipe que dá origem à Clínica Cobra.</p>
+        </li>
+        <li>
+          <span class="timeline__when">Hoje</span>
+          <p>15 especialistas, certificados pela SBOT, atendendo no Victoria Medical Center, em frente ao Hospital Brasília, com participação constante em cursos e congressos.</p>
+        </li>
+      </ol>
+      <dl class="pillars">
+        <div><dt>Modernidade</dt><dd>Técnicas atuais de tratamento e recuperação, como as ondas de choque e os procedimentos guiados por imagem.</dd></div>
+        <div><dt>Expertise</dt><dd>Atendimento clínico e cirúrgico em todas as áreas da ortopedia e traumatologia.</dd></div>
+        <div><dt>Qualidade</dt><dd>Clínica bem localizada e equipada, referência em Brasília há 30 anos.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONVÊNIOS ============ -->
+<section class="plans" id="convenios" aria-labelledby="c-title">
+  <div class="wrap plans__grid">
+    <div class="plans__ask">
+      <h2 id="c-title">Seu plano é aceito?</h2>
+      <p>Atendemos mais de 50 convênios e também consultas particulares. Digite o nome do seu plano para conferir.</p>
+      <label class="search">
+        <span class="sr">Nome do convênio</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="plan-q" type="search" placeholder="Ex.: Cassi, Unimed, GEAP" autocomplete="off">
+      </label>
+      <p class="plans__result" id="plan-result" aria-live="polite"></p>
+    </div>
+    <ul class="plans__list" id="plan-list"></ul>
+  </div>
+</section>
+
+<!-- ============ VISITE ============ -->
+<section class="visit" id="visite" aria-labelledby="v-title">
+  <div class="wrap visit__grid">
+    <div class="visit__info">
+      <h2 id="v-title">QI 15, Lago Sul. Em frente ao Hospital Brasília.</h2>
+      <p class="visit__addr">Victoria Medical Center<br>QI 15, Lago Sul · Brasília, DF</p>
+      <dl class="visit__dl">
+        <div><dt>Atendimento</dt><dd>Segunda a sexta, das 8h às 18h</dd></div>
+        <div><dt>Telefones</dt><dd><a href="tel:+556132484490">(61) 3248-4490</a><br><a href="tel:+556132484287">(61) 3248-4287</a><br><a href="tel:+556133640502">(61) 3364-0502</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><button class="link" type="button" data-open-form>(61) 99501-2445</button></dd></div>
+      </dl>
+      <div class="visit__actions">
+        <a class="btn btn--line" href="https://www.google.com/maps/place/Cl%C3%ADnica+Cobra+-+Cl%C3%ADnica+de+Ortopedia+de+Bras%C3%ADlia/@-15.8468556,-47.8829145,15z/data=!4m2!3m1!1s0x0:0xdfd4c8d8109f0402" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
+      </div>
+    </div>
+    <div class="visit__media">
+      <div class="visit__map">
+        <iframe title="Mapa da Clínica Cobra no Lago Sul" src="https://maps.google.com/maps?q=-15.846874,-47.882895&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <img class="visit__building" src="assets/img/victoria.webp" alt="Fachada do Victoria Medical Center" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final" aria-labelledby="f-title">
+  <img class="final__bg" src="https://images.unsplash.com/photo-1559234938-b60fff04894d?w=1800&q=78&auto=format&fit=crop" alt="" loading="lazy">
+  <div class="final__inner wrap">
+    <h2 id="f-title">O objetivo é sempre o mesmo: você de volta ao que gosta de fazer.</h2>
+    <p>Conte em um minuto o que está sentindo. A recepção responde pelo WhatsApp com o especialista e o horário mais adequados.</p>
+    <button class="btn btn--light" type="button" data-open-form>Começar o pré-atendimento</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <a class="brand brand--light" href="#topo" aria-label="Voltar ao topo">
+        <svg class="brand__mark" viewBox="0 0 64 52" aria-hidden="true"><path d="M14 3v26c0 7-4 12-11 14"/><path d="M26 3v30"/><path d="M37 3v30"/><path d="M24 49c0-10 6-16 15-16s15 6 15 16"/></svg>
+        <span class="brand__text"><b>COBRA</b><small>Clínica de Ortopedia de Brasília</small></span>
+      </a>
+      <p class="footer__rt">Responsável técnico: Dr. Domingos Savio de Sousa Neri · CRM-DF 4661 · RQE 1549</p>
+    </div>
+    <nav class="footer__nav" aria-label="Rodapé">
+      <a href="#onde-doi">Onde dói</a><a href="#tratamentos">Tratamentos</a><a href="#especialistas">Especialistas</a><a href="#convenios">Convênios</a><a href="#visite">Como chegar</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://www.instagram.com/clinicacobraortopediadf/" target="_blank" rel="noopener">Instagram @clinicacobraortopediadf</a>
+      <a href="tel:+556132484490">(61) 3248-4490</a>
+    </div>
+  </div>
+  <p class="wrap footer__copy">© 2026 Clínica Cobra. Conteúdo informativo; não substitui consulta médica.</p>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<button class="fab" type="button" data-open-form aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.4 12.4 0 0 0 5.3 22.3L3.6 28.4l6.3-1.6A12.4 12.4 0 1 0 16 3.5zm0 22.6a10.2 10.2 0 0 1-5.2-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A10.2 10.2 0 1 1 16 26.1zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.3 8.3 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span>Agendar</span>
+</button>
+
+<!-- ============ FORMULÁRIO DE PRÉ-ATENDIMENTO ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="sheet">
+    <aside class="sheet__spine" aria-hidden="true">
+      <p class="sheet__spine-label">Pré-atendimento</p>
+      <svg viewBox="0 0 80 360" class="spine" id="spine"></svg>
+      <p class="sheet__spine-count" id="spine-count">Etapa 1 de 4</p>
+    </aside>
+
+    <div class="sheet__main">
+      <button class="sheet__close" type="button" data-close aria-label="Fechar">
+        <svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
+      <form id="form" novalidate>
+        <!-- Etapa 1 -->
+        <fieldset class="step is-active" data-step="0">
+          <legend id="m-title">Onde está o incômodo?</legend>
+          <p class="step__hint">Assim direcionamos você ao subespecialista certo.</p>
+          <div class="choices choices--regions">
+            <label class="choice"><input type="radio" name="regiao" value="Ombro e cotovelo" data-r="ombro"><span><svg viewBox="0 0 40 40"><circle cx="20" cy="9" r="5"/><path d="M8 34V20c0-3 2-5 5-5h14c3 0 5 2 5 5"/><circle class="hl" cx="30" cy="17" r="4.5"/></svg>Ombro e cotovelo</span></label>
+            <label class="choice"><input type="radio" name="regiao" value="Coluna" data-r="coluna"><span><svg viewBox="0 0 40 40"><path d="M20 4v32"/><g class="hl"><rect x="16" y="9" width="8" height="4" rx="2"/><rect x="16" y="16" width="8" height="4" rx="2"/><rect x="16" y="23" width="8" height="4" rx="2"/></g></svg>Coluna</span></label>
+            <label class="choice"><input type="radio" name="regiao" value="Quadril" data-r="quadril"><span><svg viewBox="0 0 40 40"><path d="M10 6v10c0 6 4 9 10 9s10-3 10-9V6"/><path d="M14 25l-3 11M26 25l3 11"/><circle class="hl" cx="13" cy="24" r="4.5"/></svg>Quadril</span></label>
+            <label class="choice"><input type="radio" name="regiao" value="Mão e punho" data-r="mao"><span><svg viewBox="0 0 40 40"><path d="M14 36V20M14 20V8M19 20V6M24 20V8M29 22v-9M14 26c0 6 4 10 9 10s7-4 7-9v-6"/><circle class="hl" cx="22" cy="31" r="4.5"/></svg>Mão e punho</span></label>
+            <label class="choice"><input type="radio" name="regiao" value="Joelho" data-r="joelho"><span><svg viewBox="0 0 40 40"><path d="M16 4l4 16-6 16"/><path d="M22 4l4 16-4 16"/><circle class="hl" cx="22" cy="20" r="4.5"/></svg>Joelho</span></label>
+            <label class="choice"><input type="radio" name="regiao" value="Pé e tornozelo" data-r="pe"><span><svg viewBox="0 0 40 40"><path d="M14 4v22c0 3 1 6 5 6h15c0-3-3-6-8-7l-4-1V4"/><circle class="hl" cx="17" cy="25" r="4.5"/></svg>Pé e tornozelo</span></label>
+            <label class="choice choice--wide"><input type="radio" name="regiao" value="Ainda não sei / outra região" data-r="geral"><span>Ainda não sei ou é outra região</span></label>
+          </div>
+          <p class="err" data-err="regiao">Escolha uma região para continuar.</p>
+        </fieldset>
+
+        <!-- Etapa 2 -->
+        <fieldset class="step" data-step="1">
+          <legend>Como está a dor hoje?</legend>
+          <p class="step__hint">Arraste para indicar a intensidade, de 0 a 10.</p>
+          <div class="pain">
+            <div class="pain__read"><output id="pain-out">4</output><span id="pain-word">moderada</span></div>
+            <input type="range" id="pain" name="dor" min="0" max="10" step="1" value="4" aria-label="Intensidade da dor de 0 a 10">
+            <div class="pain__scale"><span>sem dor</span><span>a pior possível</span></div>
+          </div>
+          <p class="step__sub">Há quanto tempo?</p>
+          <div class="pills">
+            <label><input type="radio" name="tempo" value="Poucos dias"><span>Poucos dias</span></label>
+            <label><input type="radio" name="tempo" value="Algumas semanas"><span>Algumas semanas</span></label>
+            <label><input type="radio" name="tempo" value="Alguns meses"><span>Alguns meses</span></label>
+            <label><input type="radio" name="tempo" value="Mais de um ano"><span>Mais de um ano</span></label>
+          </div>
+          <p class="step__sub">O que você procura?</p>
+          <div class="pills">
+            <label><input type="radio" name="motivo" value="Primeira consulta"><span>Primeira consulta</span></label>
+            <label><input type="radio" name="motivo" value="Retorno"><span>Retorno</span></label>
+            <label><input type="radio" name="motivo" value="Segunda opinião sobre cirurgia"><span>Segunda opinião</span></label>
+            <label><input type="radio" name="motivo" value="Infiltração ou ondas de choque"><span>Procedimento</span></label>
+            <label><input type="radio" name="motivo" value="Acompanhamento pós-operatório"><span>Pós-operatório</span></label>
+          </div>
+          <p class="err" data-err="tempo">Informe há quanto tempo e o que você procura.</p>
+        </fieldset>
+
+        <!-- Etapa 3 -->
+        <fieldset class="step" data-step="2">
+          <legend>Como prefere ser atendido?</legend>
+          <p class="step__hint">Conferimos a cobertura do seu plano antes de confirmar o horário.</p>
+          <div class="toggle" role="radiogroup">
+            <label><input type="radio" name="pagamento" value="Convênio" checked><span>Convênio</span></label>
+            <label><input type="radio" name="pagamento" value="Particular"><span>Particular</span></label>
+          </div>
+          <div class="field" id="plan-field">
+            <label for="f-plano">Qual convênio?</label>
+            <input id="f-plano" name="plano" list="plan-options" placeholder="Comece a digitar" autocomplete="off">
+            <datalist id="plan-options"></datalist>
+          </div>
+          <p class="step__sub">Melhor período</p>
+          <div class="pills">
+            <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
+            <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+            <label><input type="radio" name="periodo" value="Qualquer horário"><span>Tanto faz</span></label>
+          </div>
+          <p class="err" data-err="pagamento">Informe o convênio e o período preferido.</p>
+        </fieldset>
+
+        <!-- Etapa 4 -->
+        <fieldset class="step" data-step="3">
+          <legend>Para quem é a consulta?</legend>
+          <p class="step__hint">Usamos estes dados apenas para responder pelo WhatsApp.</p>
+          <div class="field">
+            <label for="f-nome">Nome completo</label>
+            <input id="f-nome" name="nome" autocomplete="name" placeholder="Como devemos chamar você">
+          </div>
+          <div class="field">
+            <label for="f-tel">WhatsApp</label>
+            <input id="f-tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(61) 90000-0000">
+          </div>
+          <div class="summary" id="summary"></div>
+          <p class="err" data-err="nome">Preencha seu nome e um WhatsApp válido com DDD.</p>
+        </fieldset>
+
+        <!-- Sucesso -->
+        <div class="done" id="done" hidden>
+          <svg class="done__check" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="done__ring" cx="60" cy="60" r="52"/>
+            <path class="done__tick" d="M38 62l15 15 30-33"/>
+          </svg>
+          <h3 tabindex="-1" id="done-title">Pré-atendimento enviado.</h3>
+          <p>Abrimos o WhatsApp da Clínica Cobra com o seu resumo pronto. É só tocar em enviar por lá. A recepção responde em horário comercial.</p>
+          <div class="done__actions">
+            <a class="btn btn--teal" id="wa-again" href="#" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a>
+            <button class="btn btn--line" type="button" id="restart">Refazer o formulário</button>
+          </div>
+        </div>
+
+        <div class="nav-steps" id="nav-steps">
+          <button type="button" class="btn btn--ghost" id="prev">Voltar</button>
+          <button type="button" class="btn btn--dark" id="next">Continuar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js?v=5"></script>
+</body>
+</html>
