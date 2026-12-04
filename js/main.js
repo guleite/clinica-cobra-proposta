@@ -200,14 +200,16 @@ function drawMeasure(k, s, alpha) {
   // rótulo do lado de fora, longe do corpo
   let bis = unit([m.a[0] + m.b[0], m.a[1] + m.b[1]]);
   if (!isFinite(bis[0]) || (bis[0] === 0 && bis[1] === 0)) bis = [1, 0];
+  if (k === 'coluna') bis = [-bis[0], -bis[1]];
   let tx = c[0] + bis[0] * 78, ty = c[1] + bis[1] * 70 + 6;
-  tx = Math.max(56, Math.min(384, tx)); ty = Math.max(40, Math.min(520, ty));
+  tx = Math.max(cam.x + 50, Math.min(cam.x + cam.w - 50, tx)); ty = Math.max(cam.y + 30, Math.min(cam.y + cam.h - 24, ty));
   mTxt.setAttribute('x', tx); mTxt.setAttribute('y', ty);
   mTxt.textContent = deg + '°';
   mLbl.setAttribute('x', tx); mLbl.setAttribute('y', ty + 16);
   mLbl.textContent = REGIONS[k].label;
 }
 
+const cam = { x: 0, y: 0, w: 0, h: 0 };
 function render(p, k, alpha) {
   const s = solve(p);
   setL(FL.fU, s.S, s.Ef); setL(FL.fF, s.Ef, s.Wf); setL(FL.fH, s.Wf, s.Hf);
@@ -227,6 +229,15 @@ function render(p, k, alpha) {
   setJ(F.jS, s.S); setJ(F.jE, s.E); setJ(F.jW, s.W);
   for (const key in hots) { const pt = s[HOT_AT[key]]; hots[key].setAttribute('transform', `translate(${pt[0]} ${pt[1]})`); }
   const sh = $('#fig-shadow'); sh.setAttribute('cx', (s.A[0] + s.Af[0]) / 2 + 6);
+  // enquadramento: a "câmera" acompanha a postura para a figura ocupar o palco
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity;
+  for (const key in s) { x0 = Math.min(x0, s[key][0]); x1 = Math.max(x1, s[key][0]); y0 = Math.min(y0, s[key][1]); }
+  x0 -= 22; x1 += 22; y0 -= 34; const y1 = 548;
+  const H = Math.max(y1 - y0 + 40, (x1 - x0 + 60) * 580 / 440, 360), W = H * 440 / 580;
+  const tgt = { x: (x0 + x1) / 2 - W / 2, y: y1 + 14 - H, w: W, h: H };
+  const f = cam.w ? (REDUCED ? 1 : .07) : 1;
+  for (const key in tgt) cam[key] += (tgt[key] - cam[key]) * f;
+  svg.setAttribute('viewBox', `${cam.x.toFixed(2)} ${cam.y.toFixed(2)} ${cam.w.toFixed(2)} ${cam.h.toFixed(2)}`);
   drawMeasure(k, s, alpha);
 }
 
@@ -441,6 +452,13 @@ if (fine) {
    ========================================================= */
 const planList = $('#plan-list'), planQ = $('#plan-q'), planRes = $('#plan-result');
 planList.innerHTML = PLANS.map(p => `<li data-k="${norm(p)}">${p}</li>`).join('');
+const planMore = $('#plan-more');
+planMore.addEventListener('click', () => {
+  const open = planList.classList.toggle('is-open');
+  planMore.setAttribute('aria-expanded', open);
+  planMore.textContent = open ? 'Recolher a lista' : `Ver todos os ${PLANS.length} convênios`;
+});
+planMore.textContent = `Ver todos os ${PLANS.length} convênios`;
 $('#plan-options').innerHTML = PLANS.map(p => `<option value="${p}">`).join('');
 const DEFAULT_RES = `<b>${PLANS.length} convênios</b> aceitos, além de consultas particulares.`;
 planRes.innerHTML = DEFAULT_RES;
@@ -460,42 +478,22 @@ planQ.addEventListener('input', () => {
    ========================================================= */
 const modal = $('#modal'), form = $('#form'), steps = $$('.step', form);
 const btnNext = $('#next'), btnPrev = $('#prev'), navSteps = $('#nav-steps'), done = $('#done');
-const spine = $('#spine'), spineCount = $('#spine-count');
+const spineCount = $('#spine-count');
 let step = 0, lastFocus = null, lastUrl = '';
 
-/* Coluna vertebral como barra de progresso */
-const mqMobile = window.matchMedia('(max-width:640px)');
-function buildSpine() {
-  spine.innerHTML = '';
-  const horiz = mqMobile.matches;
-  spine.setAttribute('viewBox', horiz ? '0 0 260 30' : '0 0 80 360');
-  if (horiz) mk('path', { class: 'cord', d: 'M4 15 H256' }, spine);
-  else mk('path', { class: 'cord', d: 'M40 4 C46 90 34 180 40 270 S38 340 40 356' }, spine);
-  for (let i = 0; i < 4; i++) {
-    const g = mk('g', { class: 'v' }, spine);
-    if (horiz) {
-      const x = 10 + i * 64;
-      mk('rect', { class: 'vert', x, y: 5, width: 46, height: 20, rx: 8 }, g);
-      mk('path', { class: 'proc', d: `M${x + 14} 5 L${x + 23} 0 L${x + 32} 5 M${x + 14} 25 L${x + 23} 30 L${x + 32} 25` }, g);
-      if (i < 3) mk('rect', { class: 'disc', x: x + 50, y: 10, width: 10, height: 10, rx: 4 }, spine);
-    } else {
-      const y = 22 + i * 86, cx = 40 + Math.sin(i * 1.3) * 3;
-      mk('path', { class: 'proc', d: `M${cx - 22} ${y + 18} L${cx - 34} ${y + 12} M${cx + 22} ${y + 18} L${cx + 34} ${y + 12} M${cx} ${y + 40} L${cx} ${y + 52}` }, g);
-      mk('rect', { class: 'vert', x: cx - 22, y, width: 44, height: 40, rx: 12 }, g);
-      if (i < 3) mk('rect', { class: 'disc', x: cx - 16, y: y + 58, width: 32, height: 12, rx: 6 }, spine);
-    }
-  }
-  paintSpine();
-}
-function paintSpine(all) {
-  $$('.v', spine).forEach((v, i) => {
-    v.classList.toggle('is-done', all || i < step);
-    v.classList.toggle('is-current', !all && i === step);
+/* Passos numerados */
+const stepItems = $$('#steps li');
+function paintSteps(all) {
+  stepItems.forEach((li, i) => {
+    const isDone = all || i < step, isCur = !all && i === step;
+    li.classList.toggle('is-done', isDone);
+    li.classList.toggle('is-current', isCur);
+    li.querySelector('.steps__n').textContent = isDone ? '✓' : i + 1;
+    if (isCur) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
   });
-  spineCount.textContent = all ? 'Concluído' : `Etapa ${step + 1} de 4`;
+  spineCount.textContent = all ? 'Concluído' : `Etapa ${step + 1} de 4 · ${stepItems[step].querySelector('.steps__t').textContent}`;
 }
-mqMobile.addEventListener('change', buildSpine);
-buildSpine();
+paintSteps();
 
 function goTo(n, back) {
   steps[step].classList.remove('is-active', 'is-back');
@@ -506,7 +504,7 @@ function goTo(n, back) {
   btnNext.textContent = step === 3 ? 'Enviar pelo WhatsApp' : 'Continuar';
   if (step === 3) buildSummary();
   $$('.err', form).forEach(e => e.classList.remove('is-on'));
-  paintSpine();
+  paintSteps();
   const first = $('legend', steps[step]); $('.sheet__main').scrollTop = 0;
   if (first) { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
 }
@@ -590,7 +588,7 @@ btnNext.addEventListener('click', () => {
   steps[step].classList.remove('is-active');
   navSteps.hidden = true; done.hidden = false;
   $('#wa-again').href = lastUrl;
-  paintSpine(true);
+  paintSteps(true);
   // reinicia as animações do check
   $$('.done__ring, .done__tick', done).forEach(el => { el.style.animation = 'none'; el.getBoundingClientRect(); el.style.animation = ''; });
   $('#done-title').focus({ preventScroll: true });

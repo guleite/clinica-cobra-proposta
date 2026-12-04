@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Saira+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23262A2E'/%3E%3Cpath d='M20 12v26c0 6-3 10-9 12M30 12v30M40 12v30M28 52c0-9 5-14 12-14s12 5 12 14' fill='none' stroke='%23EDEFEE' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -17,7 +17,8 @@
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <div class="notice" id="notice" role="status">
-  <p><strong>Recesso de fim de ano:</strong> a clínica fecha de 21/12/26 a 04/01/27 e retorna em 05/01/27. A marcação de consultas segue funcionando, das 8h às 18h.</p>
+  <p class="notice__long"><strong>Recesso de fim de ano:</strong> a clínica fecha de 21/12/26 a 04/01/27 e retorna em 05/01/27. A marcação de consultas segue funcionando, das 8h às 18h.</p>
+  <p class="notice__short"><strong>Recesso:</strong> 21/12 a 04/01. Agendamentos seguem abertos.</p>
   <button class="notice__close" type="button" aria-label="Fechar aviso">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
   </button>
@@ -39,7 +40,7 @@
   </nav>
   <button class="btn btn--dark header__cta" type="button" data-open-form>
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
-    Agendar consulta
+    <span>Agendar<span class="hide-sm"> consulta</span></span>
   </button>
   <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
 </header>
@@ -88,7 +89,7 @@
       </defs>
       <g class="fig-grid" aria-hidden="true">
         <circle cx="220" cy="300" r="250"/><circle cx="220" cy="300" r="190"/><circle cx="220" cy="300" r="130"/>
-        <line x1="220" y1="30" x2="220" y2="560"/><line x1="0" y1="540" x2="440" y2="540"/>
+        <line x1="220" y1="-200" x2="220" y2="560"/><line x1="-600" y1="540" x2="1040" y2="540"/>
       </g>
       <ellipse class="fig-shadow" id="fig-shadow" cx="220" cy="541" rx="70" ry="7"/>
       <g id="fig-flesh-far" class="flesh flesh--far"></g>
@@ -290,7 +291,10 @@
       </label>
       <p class="plans__result" id="plan-result" aria-live="polite"></p>
     </div>
-    <ul class="plans__list" id="plan-list"></ul>
+    <div class="plans__all">
+      <ul class="plans__list" id="plan-list"></ul>
+      <button class="btn btn--line plans__more" id="plan-more" type="button" aria-expanded="false" aria-controls="plan-list">Ver todos os convênios</button>
+    </div>
   </div>
 </section>
 
@@ -360,10 +364,15 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
   <div class="modal__backdrop" data-close></div>
   <div class="sheet">
-    <aside class="sheet__spine" aria-hidden="true">
-      <p class="sheet__spine-label">Pré-atendimento</p>
-      <svg viewBox="0 0 80 360" class="spine" id="spine"></svg>
-      <p class="sheet__spine-count" id="spine-count">Etapa 1 de 4</p>
+    <aside class="sheet__side">
+      <p class="sheet__label">Pré-atendimento</p>
+      <ol class="steps" id="steps" aria-label="Etapas do formulário">
+        <li><span class="steps__n">1</span><span class="steps__t">Região</span></li>
+        <li><span class="steps__n">2</span><span class="steps__t">Sintomas</span></li>
+        <li><span class="steps__n">3</span><span class="steps__t">Atendimento</span></li>
+        <li><span class="steps__n">4</span><span class="steps__t">Contato</span></li>
+      </ol>
+      <p class="sheet__count" id="spine-count" aria-live="polite">Etapa 1 de 4</p>
     </aside>
 
     <div class="sheet__main">
@@ -476,6 +485,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
